@@ -1,8 +1,11 @@
 {
   "name": "clickhouse-cloud-whitelist-ip-action",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "GitHub Action to whitelist runner IP in ClickHouse Cloud with automatic cleanup",
   "main": "dist/index.js",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "tsc",
     "bundle": "npm run build && ncc build dist/main.js -o dist --source-map --license licenses.txt && ncc build dist/cleanup.js -o dist/cleanup --source-map --license licenses.txt && mv dist/cleanup/index.js dist/cleanup.js && rm -rf dist/cleanup",
